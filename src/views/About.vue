@@ -844,5 +844,45 @@
     width: 100%;
   }
 }
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fact-item {
+    padding: 20px 12px;
+  }
+
+  .fact-icon {
+    font-size: 2.25rem;
+  }
+
+  .fact-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+  }
+
+  .fact-value {
+    font-size: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+  .page-hero {
+    padding: 112px 0 96px;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero h1 {
+    font-size: 2rem;
+  }
+
+  .page-hero p {
+    font-size: 1.0625rem;
+  }
+}
 </style>
 

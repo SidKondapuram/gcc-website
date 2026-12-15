@@ -827,5 +827,22 @@
     width: 100%;
   }
 }
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero h1 {
+    font-size: 2rem;
+  }
+
+  .page-hero p {
+    font-size: 1.0625rem;
+  }
+}
 </style>
 

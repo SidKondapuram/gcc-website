@@ -515,6 +515,8 @@ const upcomingEvents = ref([
   text-align: center;
   padding: 40px 24px;
   transition: all 0.3s ease;
+  min-width: 0;
+  container-type: inline-size;
 }
 
 .fact-card:hover {
@@ -528,7 +530,9 @@ const upcomingEvents = ref([
 }
 
 .fact-value {
-  font-size: 2.5rem;
+  /* Shrinks with the card so long values like "International" always fit */
+  font-size: clamp(1rem, 13cqi, 2.5rem);
+  white-space: nowrap;
   font-weight: 800;
   color: var(--primary-color);
   margin-bottom: 8px;
@@ -1012,6 +1016,44 @@ const upcomingEvents = ref([
 
   .enquire-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .hero {
+    padding: 96px 0 72px;
+    min-height: calc(100svh - 84px);
+    display: flex;
+    align-items: center;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fact-card {
+    padding: 24px 8px;
+  }
+
+  .fact-icon {
+    font-size: 2.25rem;
+    margin-bottom: 8px;
+  }
+
+  .fact-label {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.125rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
   }
 }
 </style>

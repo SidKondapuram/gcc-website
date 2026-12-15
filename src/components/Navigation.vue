@@ -8,13 +8,21 @@
         </RouterLink>
       </div>
       
-      <button class="mobile-toggle" @click="toggleMobileMenu" :class="{ active: mobileMenuOpen }">
+      <button
+        class="mobile-toggle"
+        type="button"
+        @click="toggleMobileMenu"
+        :class="{ active: mobileMenuOpen }"
+        :aria-expanded="mobileMenuOpen"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <ul class="nav-links" :class="{ active: mobileMenuOpen }">
+      <ul id="primary-nav" class="nav-links" :class="{ active: mobileMenuOpen }">
         <li><RouterLink to="/" @click="closeMobileMenu">Home</RouterLink></li>
         <li><RouterLink to="/about" @click="closeMobileMenu">About</RouterLink></li>
         <li><RouterLink to="/get-involved" @click="closeMobileMenu">Get Involved</RouterLink></li>
@@ -28,9 +36,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const mobileMenuOpen = ref(false)
+
+const onKeydown = (e) => {
+  if (e.key === 'Escape') mobileMenuOpen.value = false
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 const toggleMobileMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value
@@ -184,6 +199,74 @@ const closeMobileMenu = () => {
     transform: translateY(0);
     opacity: 1;
     pointer-events: all;
+  }
+}
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 10px 16px;
+  }
+
+  .mobile-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .mobile-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav-links {
+    padding: 8px 16px 16px;
+    gap: 0;
+    max-height: calc(100svh - 80px);
+    overflow-y: auto;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .nav-links.active {
+    visibility: visible;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 4px;
+    font-size: 1.0625rem;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a.router-link-active {
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo a {
+    gap: 8px;
+    font-size: 1rem;
+  }
+
+  .logo-image {
+    height: 44px;
   }
 }
 </style>

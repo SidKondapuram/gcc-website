@@ -782,5 +782,23 @@ const upcomingEvents = ref([
     flex-direction: column;
   }
 }
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 112px 0 96px;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero h1 {
+    font-size: 2rem;
+  }
+
+  .page-hero p {
+    font-size: 1.0625rem;
+  }
+}
 </style>
 
